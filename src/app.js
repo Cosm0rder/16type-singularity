@@ -39,7 +39,7 @@ function top() {
 
 let mine = store.get('sg16-result');
 let ans = [];
-const SAVE = `sg16-quiz${D.questions.length}`; // 問題数が変わったら、途中の回答は引きつがない
+const SAVE = 'sg16-quiz' + [...D.questions.join()].reduce((h, c) => (h * 31 + c.charCodeAt()) >>> 0, 7).toString(36); // 質問が変わったら、途中の回答は引きつがない
 const RUN = ['nukumorin', 'nesoberin', 'gashorin', 'cosmorin'];
 function quiz() {
   const saved = store.get(SAVE);
