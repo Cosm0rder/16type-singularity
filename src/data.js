@@ -89,6 +89,72 @@ const DATA = {
   map: ['kanemorin', 'jinushirin', 'shachorin', 'cosmorin', 'gashorin', 'yutoririn', 'gyusararin', 'nomadorin',
     'jimorin', 'antairin', 'kotsurin', 'semiritarin', 'gyurarerin', 'nukumorin', 'mukyarin', 'nesoberin'],
 };
+// ── リンリン相性診断 ──
+// t=ときめき, l=長つづき（どちらも0〜100の土台）。{cosmo} などは、その象限にいる側のタイプ名に置きかわる。
+DATA.love = {
+  'cosmo-cosmo': { name: 'コスモリンクカップル', t: 84, l: 90, view: '見ている未来が、ほぼ同じ。前置きなしで話が通じる「コスモリンク」の状態です。',
+    love: '会って5分で「この人、分かってる」となる2人。デート中も新しいAIの話が止まりません。ただし合理的すぎて、記念日を2人とも忘れます。',
+    fight: 'どっちが指揮をとるかで、どちらもゆずらない', tip: '月に1回、わざと効率の悪いデートをする',
+    friend: '深夜の通話が、いつのまにか作戦会議になる', work: '最強。ただし、雑用をする人がいない' },
+  'cosmo-gasho': { name: '熱くてズレてる2人', t: 86, l: 54, view: '上を目指す熱さは同じ。でも、持っている地図がちがいます。{cosmo}はAIの先を、{gasho}は努力の先を見ています。',
+    love: 'がんばる姿にひかれ合い、盛り上がるのは一瞬。でも{cosmo}の「それ、AIなら5分だよ」で、{gasho}の心にヒビが入ります。',
+    fight: '「効率わるくない？」と「努力をバカにしてる？」', tip: '{cosmo}は、結果より先に努力をほめる',
+    friend: 'おたがいを刺激し合える、いいライバル', work: '{gasho}の熱量に{cosmo}のAIが加わると、一気に伸びる' },
+  'cosmo-nukumo': { name: '沼る正反対カップル', t: 95, l: 33, view: '大局観の差は、最大クラス。{cosmo}は10年後を、{nukumo}は今日の晩ごはんを見ています。',
+    love: '自分にないものを持っているから、ひと目で落ちます。{cosmo}は温もりにいやされ、{nukumo}は頼もしさに安心。でも将来の話になると、急に話が通じなくなります。',
+    fight: '「AIに聞けば？」「AIには心がない！」', tip: '正しさで勝とうとしない。未来の話の前に、今日の話を聞く',
+    friend: '話はかみ合わないのに、なぜか一緒にいる', work: '分担すれば強い。{cosmo}が仕組み、{nukumo}が人づきあい' },
+  'cosmo-nesobe': { name: '未来が見えてる2人', t: 76, l: 86, view: '「AIで世界が変わる」という大局観は同じ。攻めるか、降りるかだけがちがいます。',
+    love: '説明しなくても分かり合えるので、一緒にいてラク。{cosmo}が外で走り、{nesobe}が帰る場所になると、長く続きます。',
+    fight: '「もっとやろうよ」と「もう寝ようよ」', tip: '相手のペースを、変えようとしない',
+    friend: 'いちばん本音を話せる相手', work: '{nesobe}の「それ、やらなくてよくない？」が、{cosmo}を救う' },
+  'gasho-gasho': { name: '燃えるライバルカップル', t: 88, l: 66, view: '「努力すれば報われる」という大局観が同じ。登っている山も、登り方も同じです。',
+    love: '一緒に勉強して、一緒に目標を達成する、青春そのものの2人。応援し合えるけど、相手が先に成功すると、ちょっとだけくやしい。',
+    fight: 'どっちが大変だったかで、張り合いはじめる', tip: '勝負をしない日を、週に1日つくる',
+    friend: 'テスト前にいちばん頼れる戦友', work: '成果は出る。ただし、2人とも休まない' },
+  'gasho-nukumo': { name: '安心の王道カップル', t: 78, l: 82, view: '「今までの常識は続く」という大局観が近い2人。ふつうの話が、ふつうに通じる安心感があります。',
+    love: '{gasho}が外でがんばり、{nukumo}がいやす、王道の組み合わせ。安定感はばつぐん。ただ、2人そろって時代の変化に気づくのが遅れがちです。',
+    fight: '{gasho}の「あとで」が続いて、{nukumo}がさみしくなる', tip: '「あとで」を言わない日を決める。たまに2人でAIを触ってみる',
+    friend: '{nukumo}の前では、{gasho}も弱音をはける', work: '{gasho}が前に出て、{nukumo}がチームをまとめる' },
+  'gasho-nesobe': { name: 'アクセルとブレーキ', t: 74, l: 35, view: '大局観も、熱量も逆。{gasho}は「がんばれば勝てる」、{nesobe}は「そのゲーム、もう終わるよ」と思っています。',
+    love: '走りすぎた{gasho}を、{nesobe}が休ませる。ハマれば最高のいやしです。でもふだんは、生きるスピードがちがいすぎて、すれちがいます。',
+    fight: '「なんで本気出さないの？」「なんでそんなに急ぐの？」', tip: '相手の生き方を、直そうとしない',
+    friend: 'たまに会うと、ちょうどいい', work: '締め切りの感覚が合わない。作業は分けるのが正解' },
+  'nukumo-nukumo': { name: 'ぬくぬくカップル', t: 74, l: 92, view: '「人がいちばん」という大局観がぴったり。未来より、今日のしあわせを大事にします。',
+    love: '付き合った日から、もう家族みたいな2人。記念日は手書きのカードで祝います。ずっと一緒にいても、つかれません。',
+    fight: 'けんかはしない。かわりに、不満をためこむ', tip: '小さなモヤモヤほど、その日のうちに言う',
+    friend: '毎年、同じメンバーで集まっている', work: '雰囲気は最高。変化への対応だけ、外の人の力を借りる' },
+  'nukumo-nesobe': { name: 'まったりこたつカップル', t: 66, l: 70, view: 'ゆっくり生きたい気持ちは同じ。でも大局観がちがいます。{nukumo}は変化に気づいていなくて、{nesobe}は気づいたうえで寝ています。',
+    love: '休日はこたつから出ない、のんびりした2人。ただ、{nukumo}は毎日会いたくて、{nesobe}は1人の時間もほしい。',
+    fight: '「会いたい」と「今日は充電日」', tip: '会わない日も、ひとことだけ送る',
+    friend: '何もしない休日を、いちばん楽しめる', work: 'おだやか。でも、だれも「急ごう」と言わない' },
+  'nesobe-nesobe': { name: '無言で通じる2人', t: 60, l: 84, view: '「無理な競争はしない」という大局観が同じ。がんばらないことに、説明がいりません。',
+    love: '同じ部屋で別々に寝そべって、それで満足できる2人。けんかはゼロ。ただし、デートの予定もゼロのまま3週間たちます。',
+    fight: 'どっちも誘わない。どっちも決めない', tip: '次に会う日だけ、帰る前に決める',
+    friend: '半年会わなくても、昨日の続きで話せる', work: 'ムダな仕事が消える。必要な仕事も、たまに消える' },
+};
+// [どちらもナシ, 片方だけアリ, どちらもアリ]
+DATA.loveCap = ['お金はおたがい、これから。公園と手作りごはんで楽しめるのが強みです。', '{rich}がおごる側になりがち。「ありがとう」を忘れないのが大事です。', '2人とも余裕あり。お金でもめないのは、かなりの強みです。'];
+DATA.loveTime = ['2人とも、とにかく忙しい。会う日を先におさえないと、1か月会えません。', '{free}が待つ側になりやすい組み合わせ。返信の早さで、気持ちをはからないこと。', '会いたいときに会える2人。会いすぎて、話すことがなくなるのだけ注意。'];
+
+DATA.pair = (a, b) => {
+  const order = Object.keys(DATA.quads), T = DATA.types, Q = DATA.quads;
+  const [x, y] = order.indexOf(T[a].q) <= order.indexOf(T[b].q) ? [T[a], T[b]] : [T[b], T[a]];
+  const L = DATA.love[`${x.q}-${y.q}`], cap = x.cap + y.cap, time = x.time + y.time, same = a === b;
+  const word = { [x.q]: x.name, [y.q]: y.name, rich: (x.cap ? x : y).name, free: (x.time ? x : y).name };
+  const fill = s => s.replace(/\{(\w+)\}/g, (_, k) => word[k]), cl = n => Math.max(5, Math.min(99, n));
+  const near = same ? 100 : x.q === y.q ? 95 : Q[x.q].pill === Q[y.q].pill ? 80 : Q[x.q].rise === Q[y.q].rise ? 40 : 15;
+  const t = cl(L.t + [4, -2, 0][time] + [1, 0, 0][cap] - (same ? 8 : 0)), l = cl(L.l + [-7, -4, 3][time] + [-3, -2, 3][cap]);
+  const score = Math.round(t * .4 + l * .6);
+  return { score, near, t, l, name: L.name, gap: { 100: 'ゼロ', 95: 'ほぼゼロ', 80: '小さい', 40: '大きい', 15: '正反対' }[near],
+    verdict: score >= 85 ? '最高の相性' : score >= 72 ? 'いい相性' : score >= 58 ? '工夫しだいの相性' : '試練の相性',
+    view: (same ? '同じタイプ同士。いいところも弱点も、2倍になります。' : '') + fill(L.view), love: fill(L.love), fight: fill(L.fight), tip: fill(L.tip),
+    friend: fill(L.friend), work: fill(L.work), cap: fill(DATA.loveCap[cap]), time: fill(DATA.loveTime[time]) };
+};
+DATA.pairId = (a, b) => [a, b].sort((m, n) => DATA.map.indexOf(m) - DATA.map.indexOf(n)).join('-');
+DATA.pairs = () => DATA.map.flatMap((a, i) => DATA.map.slice(i).map(b => [a, b]));
+DATA.pairText = (a, b) => { const p = DATA.pair(a, b); return `【${DATA.types[a].name}】×【${DATA.types[b].name}】の相性は${p.score}%！\n${p.name}\n\nきみとあの人は何%？\n#${DATA.tag}\n`; };
+
 DATA.find = (pill, rise, cap, time) => Object.keys(DATA.types).find(k => {
   const t = DATA.types[k], q = DATA.quads[t.q];
   return q.pill === pill && q.rise === rise && t.cap === cap && t.time === time;
