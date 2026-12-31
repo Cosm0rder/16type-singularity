@@ -28,7 +28,7 @@ function top() {
   app.innerHTML = `<section class="top">
 <div class="pair">${img('gashorin')}${img('cosmorin')}</div>
 <div><h1 aria-label="${D.title}"><svg viewBox="0 0 1080 480" aria-hidden="true"><g font-family="Dela" text-anchor="middle" fill="#17102e" stroke="#fff" stroke-width="44" stroke-linejoin="round" paint-order="stroke">${T(140, 150, '16type')}${T(290, 126, 'シンギュラリティ')}${T(448, 150, '診断')}</g></svg></h1>
-<div class="go"><a class="btn" href="#quiz">診断スタート</a><br><p>AI時代、きみは何リン？ 12問・約1分</p></div></div>
+<div class="go"><a class="btn" href="#quiz">診断スタート</a><br><p>AI時代、きみは何リン？ ${D.questions.length}問・約1分</p></div></div>
 <div class="pair">${img('nukumorin')}${img('nesoberin')}</div></section>
 <div class="head"><h2>まずは4タイプ</h2><p>「AIが社会を変えると思うか」と「自分を進化させつづけたいか」で分かれます。</p></div>
 <div class="four">${['gasho', 'cosmo', 'nukumo', 'nesobe'].map(q => `<a href="#${D.quads[q].rep}" class="${q}">${img(D.quads[q].rep)}<h3>${D.quads[q].name}</h3><p>${D.quads[q].line}</p></a>`).join('')}</div>
@@ -39,16 +39,17 @@ function top() {
 
 let mine = store.get('sg16-result');
 let ans = [];
+const SAVE = `sg16-quiz${D.questions.length}`; // 問題数が変わったら、途中の回答は引きつがない
 const RUN = ['nukumorin', 'nesoberin', 'gashorin', 'cosmorin'];
 function quiz() {
-  const saved = store.get('sg16-quiz');
+  const saved = store.get(SAVE);
   ans = Array.isArray(saved) && saved.length < D.questions.length ? saved : [];
   ask(ans.length);
 }
 function ask(i, was) {
   const [, , q] = D.questions[i], pct = i / D.questions.length * 100;
   document.title = `Q${i + 1} ${D.title}`;
-  app.innerHTML = `<section class="quiz"><div class="in"><div class="bar" role="progressbar" aria-label="進みぐあい" aria-valuemin="0" aria-valuemax="12" aria-valuenow="${i}"><i style="width:${Math.max(pct, 4)}%"></i><img class="st" src="${R}img/${RUN[Math.floor(i / 3)]}.webp" alt="" style="left:${Math.max(pct, 4)}%"></div>
+  app.innerHTML = `<section class="quiz"><div class="in"><div class="bar" role="progressbar" aria-label="進みぐあい" aria-valuemin="0" aria-valuemax="${D.questions.length}" aria-valuenow="${i}"><i style="width:${Math.max(pct, 4)}%"></i><img class="st" src="${R}img/${RUN[Math.floor(i / D.questions.length * 4)]}.webp" alt="" style="left:${Math.max(pct, 4)}%"></div>
 <p class="n d">Q${i + 1}<small>/ ${D.questions.length}</small></p><h1>${q}</h1>
 <div class="ans">${D.answers.map(([t, v]) => `<button type="button" data-v="${v}"${v === was ? ' class="on"' : ''}>${t}</button>`).join('')}</div>
 <button type="button" class="back">${i ? '1つもどる' : 'トップにもどる'}</button></div></section>`;
@@ -56,15 +57,16 @@ function ask(i, was) {
   app.querySelector('.ans').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     ans[i] = +b.dataset.v; ans.length = i + 1;
-    if (ans.length < D.questions.length) { store.set('sg16-quiz', ans); ask(i + 1); } else finish();
+    if (ans.length < D.questions.length) { store.set(SAVE, ans); ask(i + 1); } else finish();
   };
-  app.querySelector('.back').onclick = () => { if (!i) { location.hash = ''; return; } const w = ans[i - 1]; ans.length = i - 1; store.set('sg16-quiz', ans); ask(i - 1, w); };
+  app.querySelector('.back').onclick = () => { if (!i) { location.hash = ''; return; } const w = ans[i - 1]; ans.length = i - 1; store.set(SAVE, ans); ask(i - 1, w); };
 }
 function finish() {
   const s = { pill: 0, rise: 0, cap: 0, time: 0 };
   D.questions.forEach(([a, dir], i) => { s[a] += dir * ans[i]; });
   const on = a => +(s[a] > 0), type = D.find(on('pill'), on('rise'), on('cap'), on('time'));
-  store.set('sg16-quiz', []); mine = { type, s }; store.set('sg16-result', mine);
+  store.set(SAVE, []); const max = {}; D.questions.forEach(([a]) => { max[a] = (max[a] || 0) + 3; });
+  mine = { type, s, max }; store.set('sg16-result', mine);
   app.innerHTML = `<section class="wait"><img class="st" src="${R}img/cosmorin.webp" alt=""><h1>診断中…</h1></section>`;
   const im = app.querySelector('img'); let n = 0;
   const tick = setInterval(() => { im.src = `${R}img/${D.map[(n++ * 5) % 16]}.webp`; }, 110);
@@ -75,7 +77,7 @@ function result(k) {
   const t = D.types[k], q = D.quads[t.q], own = mine && mine.type === k, v = { pill: q.pill, rise: q.rise, cap: t.cap, time: t.time };
   document.title = `${q.name}の中の${t.name}｜${D.title}`;
   const bars = Object.entries(D.axes).map(([a, x]) => {
-    const p = own ? Math.round(50 + Math.abs(mine.s[a]) / 9 * 50) : 100;
+    const p = own ? Math.round(50 + Math.abs(mine.s[a]) / (mine.max ? mine.max[a] : 9) * 50) : 100;
     return `<div><p><span>${x.name}</span><b>${v[a] ? x.hi : x.lo}${own ? ` ${p}%` : ''}</b></p>${own ? `<div class="t"><i class="${v[a] ? '' : 'lo'}" style="width:${p}%;${v[a] ? 'right' : 'left'}:0"></i></div>` : ''}</div>`;
   }).join('');
   const flips = Object.keys(D.axes).map(a => {

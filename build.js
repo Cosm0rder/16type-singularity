@@ -12,8 +12,8 @@ const tpl = fs.readFileSync('src/index.html', 'utf8').replace(/(app\.css|app\.js
 const page = (dir, root, type, pair) => {
   const t = type && D.types[type], p = pair && D.pair(...pair), N = k => D.types[k].name, pic = pair ? `love/${pair.join('-')}` : type || 'top';
   const title = pair ? `${N(pair[0])}×${N(pair[1])}の相性は${p.score}%｜${D.title}` : t ? `${D.quads[t.q].name}の中の${t.name}｜${D.title}` : D.title;
-  const desc = pair ? `${p.name}。きみとあの人は何%？ 大局観の差で分かる、リンリン相性診断。` : t ? `${t.line}。あなたは何リン？ 12問・約1分で分かる、AI時代の16タイプ診断。` : 'AI時代、きみは何リン？ 12問・約1分で分かる、AI時代の16タイプ診断。';
-  const m = artifact ? `<meta name="claude:search" content="16typeシンギュラリティ診断は、12問に答えるとAI時代への向き合い方が16タイプで分かる日本語の性格診断風サイト。結果をXに投稿できる。赤・青・ピンク・水色の大きな色面とキャラクターのシールが並ぶ、MBTIのような診断クイズ。">`
+  const desc = pair ? `${p.name}。きみとあの人は何%？ 大局観の差で分かる、リンリン相性診断。` : t ? `${t.line}。あなたは何リン？ ${D.questions.length}問・約1分で分かる、AI時代の16タイプ診断。` : `AI時代、きみは何リン？ ${D.questions.length}問・約1分で分かる、AI時代の16タイプ診断。`;
+  const m = artifact ? `<meta name="claude:search" content="16typeシンギュラリティ診断は、${D.questions.length}問に答えるとAI時代への向き合い方が16タイプで分かる日本語の性格診断風サイト。結果をXに投稿できる。赤・青・ピンク・水色の大きな色面とキャラクターのシールが並ぶ、MBTIのような診断クイズ。">`
     : [`<meta name="description" content="${esc(desc)}">`, ...Object.entries({ 'og:type': 'website', 'og:site_name': D.title, 'og:title': title, 'og:description': desc, ...(site ? { 'og:url': `${site}/${dir}`, 'og:image': `${site}/ogp/${pic}.jpg`, 'og:image:width': '1200', 'og:image:height': '630' } : {}) }).map(([k, v]) => `<meta property="${k}" content="${esc(v)}">`), '<meta name="twitter:card" content="summary_large_image">', ...(site ? [`<meta name="twitter:image" content="${site}/ogp/${pic}.jpg">`] : []), `<link rel="icon" href="${root}img/cosmorin.webp">`].join('\n');
   fs.mkdirSync(`${out}/${dir}`, { recursive: true });
   fs.writeFileSync(`${out}/${dir}index.html`, tpl.replace('{{TITLE}}', esc(title)).replace('{{META}}', m).replace('{{CONFIG}}', JSON.stringify({ site, root, start: pair ? `love-${pair.join('-')}` : type || '', artifact })).replaceAll('{{ROOT}}', root));
