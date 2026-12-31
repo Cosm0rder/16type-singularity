@@ -28,7 +28,7 @@ function top() {
   app.innerHTML = `<section class="top">
 <div class="pair">${img('gashorin')}${img('cosmorin')}</div>
 <div><h1 aria-label="${D.title}"><svg viewBox="0 0 1080 480" aria-hidden="true"><g font-family="Dela" text-anchor="middle" fill="#17102e" stroke="#fff" stroke-width="44" stroke-linejoin="round" paint-order="stroke">${T(140, 150, '16type')}${T(290, 126, 'シンギュラリティ')}${T(448, 150, '診断')}</g></svg></h1>
-<div class="go"><a class="btn" href="#quiz">診断スタート</a><br><p>AI時代、きみは何リン？ ${D.questions.length}問・約1分</p></div></div>
+<div class="go"><a class="btn" href="#quiz">診断スタート</a><br><p>AI時代、きみは何リン？ ${D.questions.length}問・約2分</p></div></div>
 <div class="pair">${img('nukumorin')}${img('nesoberin')}</div></section>
 <div class="head"><h2>まずは4タイプ</h2><p>「AIが社会を変えると思うか」と「自分を進化させつづけたいか」で分かれます。</p></div>
 <div class="four">${['gasho', 'cosmo', 'nukumo', 'nesobe'].map(q => `<a href="#${D.quads[q].rep}" class="${q}">${img(D.quads[q].rep)}<h3>${D.quads[q].name}</h3><p>${D.quads[q].line}</p></a>`).join('')}</div>
@@ -140,7 +140,7 @@ function lovePick(a) {
   app.innerHTML = a ? `<section class="pick ${D.types[a].q}">${img(a)}<div><h1>${D.types[a].name}と<br>相性がいいのは？</h1><p>気になる相手をタップ</p></div></section>${map(a, k => loveTo(`${a}-${k}`), pct(a))}
 <div class="more"><a class="btn" href="${loveTo()}">自分のタイプを変える</a></div>`
     : `<div class="head big"><h1>リンリン相性診断</h1><p>まず、自分のタイプをタップしてください。</p></div>${map(mine && mine.type, k => loveTo(k))}
-<div class="cta"><h2>タイプが分からない？</h2><a class="btn ink" href="${to('quiz')}">先に診断する（約1分）</a></div>`;
+<div class="cta"><h2>タイプが分からない？</h2><a class="btn ink" href="${to('quiz')}">先に診断する（約2分）</a></div>`;
 }
 function love(a, b) {
   const A = D.types[a], B = D.types[b], p = D.pair(a, b), P = post(a, b);
@@ -155,7 +155,7 @@ function love(a, b) {
 <div class="two">${box('けんかの種', p.fight, 'ng')}${box('うまくいくコツ', p.tip, 'ok')}</div>
 <div class="two sub">${box('お金', p.cap)}${box('会う時間', p.time)}${box('友だちなら', p.friend)}${box('仕事仲間なら', p.work)}</div></div></section>
 <div class="head"><h2>${A.name}と16タイプの相性</h2></div>${map(b, k => loveTo(`${a}-${k}`), pct(a))}
-<div class="cta"><h2>${mine ? '友だちとも調べる' : 'きみは何リン？'}</h2><a class="btn ink" href="${mine ? loveTo(mine.type) : to('quiz')}">${mine ? '自分の相性を見る' : '診断スタート（約1分）'}</a><p>相性は、4つの軸の差から計算したお遊びです。</p></div>`;
+<div class="cta"><h2>${mine ? '友だちとも調べる' : 'きみは何リン？'}</h2><a class="btn ink" href="${mine ? loveTo(mine.type) : to('quiz')}">${mine ? '自分の相性を見る' : '診断スタート（約2分）'}</a><p>相性は、4つの軸の差から計算したお遊びです。</p></div>`;
   wire(P, true);
 }
 
