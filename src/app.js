@@ -30,7 +30,7 @@ function top() {
 <div><h1 aria-label="${D.title}"><svg viewBox="0 0 1080 480" aria-hidden="true"><g font-family="Dela" text-anchor="middle" fill="#17102e" stroke="#fff" stroke-width="44" stroke-linejoin="round" paint-order="stroke">${T(140, 150, '16type')}${T(290, 126, 'シンギュラリティ')}${T(448, 150, '診断')}</g></svg></h1>
 <div class="go"><a class="btn" href="#quiz">診断スタート</a><br><p>AI時代、きみは何リン？ 12問・約1分</p></div></div>
 <div class="pair">${img('nukumorin')}${img('nesoberin')}</div></section>
-<div class="head"><h2>まずは4タイプ</h2><p>「AIが社会を変えると思うか」と「上を目指したいか」で分かれます。</p></div>
+<div class="head"><h2>まずは4タイプ</h2><p>「AIが社会を変えると思うか」と「自分を進化させつづけたいか」で分かれます。</p></div>
 <div class="four">${['gasho', 'cosmo', 'nukumo', 'nesobe'].map(q => `<a href="#${D.quads[q].rep}" class="${q}">${img(D.quads[q].rep)}<h3>${D.quads[q].name}</h3><p>${D.quads[q].line}</p></a>`).join('')}</div>
 <div class="head"><h2>さらに16タイプ</h2><p>「資本」と「時間の自由」で、4つずつに分かれます。</p></div>${map()}
 <a class="lovead" href="${loveTo(mine && mine.type)}"><span>${img('gyusararin')}${heart}${img('nukumorin')}</span><h2>リンリン相性診断</h2><p>大局観の差で、恋はどうなる？</p><i class="btn ink">相性を見る</i></a>
